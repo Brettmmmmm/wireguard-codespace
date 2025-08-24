@@ -1,0 +1,10 @@
+[Interface]
+PrivateKey = CLIENT_PRIVATE_KEY_PLACEHOLDER
+Address = 10.0.0.2/24
+DNS = 1.1.1.1, 8.8.8.8
+
+[Peer]
+PublicKey = SERVER_PUBLIC_KEY_PLACEHOLDER
+Endpoint = CODESPACE_ENDPOINT_PLACEHOLDER:443
+AllowedIPs = 0.0.0.0/0
+PersistentKeepalive = 25

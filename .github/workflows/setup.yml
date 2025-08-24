@@ -1,0 +1,21 @@
+name: Setup WireGuard Environment
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Validate scripts
+      run: |
+        chmod +x scripts/*.sh
+        bash -n scripts/*.sh
+    - name: Check configuration templates
+      run: |
+        ls -la configs/
+        cat configs/wg0.conf.template

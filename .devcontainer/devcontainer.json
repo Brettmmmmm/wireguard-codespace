@@ -1,0 +1,37 @@
+{
+  "name": "WireGuard Codespace",
+  "image": "ubuntu:22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "installOhMyZsh": true,
+      "upgradePackages": true
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "enableNonRootDocker": "true"
+    }
+  },
+  "runArgs": [
+    "--privileged",
+    "--cap-add=NET_ADMIN",
+    "--cap-add=SYS_MODULE"
+  ],
+  "postCreateCommand": "bash setup.sh",
+  "forwardPorts": [51820],
+  "portsAttributes": {
+    "51820": {
+      "label": "WireGuard",
+      "protocol": "udp"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.vscode-json",
+        "redhat.vscode-yaml"
+      ]
+    }
+  },
+  "remoteUser": "root"
+}
